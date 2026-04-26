@@ -18,3 +18,4 @@ typedef struct
 } Chip8;
 
 int readRom(Chip8 *Chip, char *path);
+void fetch(Chip8 *Chip, uint8_t *frstNibble, uint8_t *scndNibble, uint8_t *thrdNibble, uint8_t *frthNibble);
