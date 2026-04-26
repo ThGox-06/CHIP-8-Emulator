@@ -4,7 +4,8 @@
 #define DISPLAY_WIDTH 64
 #define DISPLAY_HEIGHT 32
 
-typedef struct {
+typedef struct
+{
     uint8_t memory[4096];
     uint16_t PC;
     uint16_t I;
@@ -15,3 +16,5 @@ typedef struct {
     uint8_t V[16];
     bool screen[DISPLAY_HEIGHT][DISPLAY_WIDTH];
 } Chip8;
+
+int readRom(Chip8 *Chip, char *path);
