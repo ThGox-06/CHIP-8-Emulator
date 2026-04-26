@@ -17,7 +17,7 @@ int main(int argc, char *argv[])
         printf("\nROM readed successfully\n");
     }
 
-    // for (int i = 0x200; i < 0x1000; i++)
+    // for (int i = 0x200; i < 0x5FF; i++)
     // {
     //     printf("%02X ", Chip.memory[i]);
     //     if (i != 0x200 && i % 8 == 0)
@@ -25,11 +25,8 @@ int main(int argc, char *argv[])
     // }
 
     // Fetch-Decode-Execute cicle
-    uint8_t frstNibble;
-    uint8_t scndNibble;
-    uint8_t thrdNibble;
-    uint8_t frthNibble;
 
+    uint16_t instruction;
     while (1)
     {
         if (Chip.PC > 4095)
@@ -39,7 +36,7 @@ int main(int argc, char *argv[])
         }
 
         // Fetch
-        fetch(&Chip, &frstNibble, &scndNibble, &thrdNibble, &frthNibble);
+        instruction = fetch(&Chip);
         break;
     }
     return 0;

@@ -11,15 +11,27 @@ int readRom(Chip8 *Chip, char *path)
   return 0;
 }
 
-void fetch(Chip8 *Chip, uint8_t *frstNibble, uint8_t *scndNibble, uint8_t *thrdNibble, uint8_t *frthNibble)
+uint16_t fetch(Chip8 *Chip)
 {
-  *frstNibble = Chip->memory[Chip->PC] >> 4;
-  *scndNibble = Chip->memory[Chip->PC] & 0x0F;
-  ++Chip->PC;
 
-  *thrdNibble = Chip->memory[Chip->PC] >> 4;
-  *frthNibble = Chip->memory[Chip->PC] & 0x0F;
-  ++Chip->PC;
+  uint16_t instruction = 0;
+  instruction += Chip->memory[Chip->PC] << 8;
+  instruction += Chip->memory[Chip->PC + 1];
+  Chip->PC += 2;
 
-  printf("Instruction: %X, %X, %X, %X\n", *frstNibble, *scndNibble, *thrdNibble, *frthNibble);
+  printf("Instruction: %X, %X, %X, %X\n",
+         (instruction & 0xF000) >> 12,
+         (instruction & 0x0F00) >> 8,
+         (instruction & 0x00F0) >> 4,
+         instruction & 0x000F);
+
+  return instruction;
+}
+
+void decodeExecute(Chip8 *Chip, uint8_t *frstNibble, uint8_t *scndNibble, uint8_t *thrdNibble, uint8_t *frthNibble)
+{
+  switch (*frstNibble)
+  {
+    break;
+  }
 }
