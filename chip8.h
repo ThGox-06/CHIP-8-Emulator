@@ -1,5 +1,6 @@
 #include <stdint.h>
 #include <stdbool.h>
+#include <stdio.h>
 
 #define DISPLAY_WIDTH 64
 #define DISPLAY_HEIGHT 32
@@ -19,3 +20,4 @@ typedef struct
 
 int readRom(Chip8 *Chip, char *path);
 uint16_t fetch(Chip8 *Chip);
+void decodeExecute(Chip8 *Chip, uint16_t instruction);

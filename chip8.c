@@ -1,5 +1,4 @@
 #include "chip8.h"
-#include <stdio.h>
 
 int readRom(Chip8 *Chip, char *path)
 {
@@ -28,10 +27,16 @@ uint16_t fetch(Chip8 *Chip)
   return instruction;
 }
 
-void decodeExecute(Chip8 *Chip, uint8_t *frstNibble, uint8_t *scndNibble, uint8_t *thrdNibble, uint8_t *frthNibble)
+void decodeExecute(Chip8 *Chip, uint16_t instruction)
 {
-  switch (*frstNibble)
+  uint8_t scndN = (instruction & 0x0F00) >> 8;
+  uint8_t thrdN = (instruction & 0x00F0) >> 4;
+  uint8_t frthN = instruction & 0x000F;
+
+  switch ((instruction & 0xF000) >> 12)
   {
+  case 0x0:
+    printf("Testing 0\n");
     break;
   }
 }
