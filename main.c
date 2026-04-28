@@ -1,11 +1,9 @@
 #include "chip8.h"
 
-#define LOOP_DELAY_NS 1428571 /*Delay in nanoseconds - 700 instructions per second*/
-
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     Chip8 Chip;
-    Chip8 *ChipPtr = &Chip;
+    Chip8* ChipPtr = &Chip;
     Chip.PC = 0x200;
     Chip.SP = 0x00F;
 

@@ -12,8 +12,8 @@ typedef struct
     uint16_t I;
     uint16_t stack[16];
     uint8_t SP;
-    uint8_t delay_timer;
-    uint8_t sound_timer;
+    uint8_t delayTimer;
+    uint8_t soundTimer;
     uint8_t V[16];
     bool screen[DISPLAY_HEIGHT][DISPLAY_WIDTH];
 } Chip8;

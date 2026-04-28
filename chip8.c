@@ -1,8 +1,8 @@
 #include "chip8.h"
 
-int readRom(Chip8 *Chip, char *path)
+int readRom(Chip8* Chip, char* path)
 {
-  FILE *fp = fopen(path, "rb");
+  FILE* fp = fopen(path, "rb");
   if (fp == NULL)
     return -1;
 
@@ -10,7 +10,7 @@ int readRom(Chip8 *Chip, char *path)
   return 0;
 }
 
-uint16_t fetch(Chip8 *Chip)
+uint16_t fetch(Chip8* Chip)
 {
 
   uint16_t instruction = 0;
@@ -19,15 +19,15 @@ uint16_t fetch(Chip8 *Chip)
   Chip->PC += 2;
 
   printf("Instruction: %X, %X, %X, %X\n",
-         (instruction & 0xF000) >> 12,
-         (instruction & 0x0F00) >> 8,
-         (instruction & 0x00F0) >> 4,
-         instruction & 0x000F);
+    (instruction & 0xF000) >> 12,
+    (instruction & 0x0F00) >> 8,
+    (instruction & 0x00F0) >> 4,
+    instruction & 0x000F);
 
   return instruction;
 }
 
-void decodeExecute(Chip8 *Chip, uint16_t instruction)
+void decodeExecute(Chip8* Chip, uint16_t instruction)
 {
   uint8_t scndN = (instruction & 0x0F00) >> 8;
   uint8_t thrdN = (instruction & 0x00F0) >> 4;
@@ -36,7 +36,24 @@ void decodeExecute(Chip8 *Chip, uint16_t instruction)
   switch ((instruction & 0xF000) >> 12)
   {
   case 0x0:
-    printf("Testing 0\n");
+    switch (instruction)
+    {
+    case 0x00E0:
+    {
+      int rows = sizeof(Chip->screen) / sizeof(Chip->screen[0]);
+      int columns = sizeof(Chip->screen[0]) / sizeof(bool);
+      for (int r = 0; r < rows; r++)
+      {
+        for (int c = 0; c < columns; c++)
+        {
+          Chip->screen[r][c] &= 0;
+          printf("%d", Chip->screen[r][c]);
+        }
+        printf("\n");
+      }
+      break;
+    }
+    }
     break;
   }
 }
