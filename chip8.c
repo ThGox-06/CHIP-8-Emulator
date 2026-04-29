@@ -51,6 +51,7 @@ void decodeExecute(Chip8* Chip, uint16_t instruction)
           // printf("%d", Chip->screen[r][c]);
         }
         // printf("\n");
+        break;
       }
       break;
     }
@@ -64,6 +65,18 @@ void decodeExecute(Chip8* Chip, uint16_t instruction)
     Chip->PC += thrdN << 4;
     Chip->PC += frthN;
     // printf("PC: %u \n", Chip->PC);
+    break;
+  }
+  case 0x6: /*6XNN: Set*/
+  {
+    Chip->V[scndN] = (thrdN << 4) | frthN;
+    // printf("Register: %d | Value: %d\n", scndN, Chip->V[scndN]);
+    break;
+  }
+  default:
+  {
+    printf("Instruction not founded\n");
+    break;
   }
   break;
   }

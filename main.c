@@ -29,7 +29,7 @@ int main(int argc, char* argv[])
     // }
 
     //  === Fetch-Decode-Execute Cicle ===
-    while (1)
+    while (Chip.PC < 0x228)
     {
         if (Chip.PC > 4095)
         {
@@ -42,7 +42,6 @@ int main(int argc, char* argv[])
 
         // === Decode & Execute ===
         decodeExecute(ChipPtr, instruction);
-        break;
     }
     return 0;
 }
