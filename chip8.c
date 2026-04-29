@@ -35,10 +35,11 @@ void decodeExecute(Chip8* Chip, uint16_t instruction)
 
   switch ((instruction & 0xF000) >> 12)
   {
-  case 0x0:
+  case 0x0: /*0NNN, 00E0, 00EE*/
+  {
     switch (instruction)
     {
-    case 0x00E0:
+    case 0x00E0: /*00E0: Clear screen*/
     {
       int rows = sizeof(Chip->screen) / sizeof(Chip->screen[0]);
       int columns = sizeof(Chip->screen[0]) / sizeof(bool);
@@ -47,13 +48,23 @@ void decodeExecute(Chip8* Chip, uint16_t instruction)
         for (int c = 0; c < columns; c++)
         {
           Chip->screen[r][c] &= 0;
-          printf("%d", Chip->screen[r][c]);
+          // printf("%d", Chip->screen[r][c]);
         }
-        printf("\n");
+        // printf("\n");
       }
       break;
     }
     }
     break;
+  }
+  case 0x1: /*1NNN: Jump*/
+  {
+    Chip->PC = 0x0;
+    Chip->PC = scndN << 8;
+    Chip->PC += thrdN << 4;
+    Chip->PC += frthN;
+    // printf("PC: %u \n", Chip->PC);
+  }
+  break;
   }
 }

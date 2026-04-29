@@ -24,7 +24,7 @@ int main(int argc, char* argv[])
     // for (int i = 0x200; i < 0x5FF; i++)
     // {
     //     printf("%02X ", Chip.memory[i]);
-    //     if (i != 0x200 && i % 8 == 0)
+    //     if (i != 0x200 && i % 16 == 0)
     //         printf("\n");
     // }
 
