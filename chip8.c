@@ -67,17 +67,24 @@ void decodeExecute(Chip8* Chip, uint16_t instruction)
     // printf("PC: %u \n", Chip->PC);
     break;
   }
-  case 0x6: /*6XNN: Set Vx, NN*/
+  case 0x6: /*6XNN: Set VX, NN*/
   {
     Chip->V[scndN] = (thrdN << 4) | frthN;
     // printf("Register: %d | Value: %d\n", scndN, Chip->V[scndN]);
     break;
   }
-  case 0x7: /*7XNN: Add Vx, NN*/
+  case 0x7: /*7XNN: Add VX, NN*/
   {
     // printf("Register: %X | OriginalValue: %d | Add: %d\n", scndN, Chip->V[scndN], (thrdN << 4) | frthN);
     Chip->V[scndN] += (thrdN << 4) | frthN;
     // printf("Register: %X | FinalValue: %d\n", scndN, Chip->V[scndN]);
+    break;
+  }
+  case 0xA: /*ANNN: Set I, NNN*/
+  {
+    // printf("Index register original value: %03X\n", Chip->I);
+    Chip->I = instruction & 0x0FFF;
+    // printf("Index register final value: %d\n", Chip->I);
     break;
   }
   default:
