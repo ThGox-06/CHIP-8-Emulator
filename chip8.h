@@ -1,9 +1,18 @@
+#ifndef CHIP_H
+#define CHIP_H
 #include <stdint.h>
 #include <stdbool.h>
+#include <string.h>
 #include <stdio.h>
+#include "raylib.h"
+
+
 
 #define DISPLAY_WIDTH 64
 #define DISPLAY_HEIGHT 32
+// ?!?!?
+#define Rango_32(valor) ((valor) & 31)
+#define Rango_64(valor) ((valor) & 63)
 
 typedef struct
 {
@@ -18,6 +27,20 @@ typedef struct
     bool screen[DISPLAY_HEIGHT][DISPLAY_WIDTH];
 } Chip8;
 
-int readRom(Chip8 *Chip, char *path);
-uint16_t fetch(Chip8 *Chip);
-void decodeExecute(Chip8 *Chip, uint16_t instruction);
+typedef struct
+{
+    uint16_t instruction;
+    uint8_t x;
+    uint8_t y;
+    uint16_t nnn;
+    uint8_t nn;
+    uint8_t n;
+} Instruction;
+
+typedef void (*InstructionFunc)(Chip8* Chip, Instruction instruction);
+
+int readRom(Chip8* Chip, char* path);
+Instruction fetch(Chip8* Chip);
+void decodeExecute(Chip8* Chip, Instruction instruction);
+
+#endif

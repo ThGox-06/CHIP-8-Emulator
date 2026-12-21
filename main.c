@@ -7,7 +7,10 @@ int main(int argc, char* argv[])
     Chip.PC = 0x200;
     Chip.SP = 0x00F;
 
-    uint16_t instruction;
+    Instruction instruction;
+
+    InitWindow(640, 320, "CHIP-8");
+    SetTargetFPS(60);
 
     // === Read Rom ===
 
@@ -21,17 +24,10 @@ int main(int argc, char* argv[])
         printf("\nROM readed successfully\n");
     }
 
-    // for (int i = 0x200; i < 0x5FF; i++)
-    // {
-    //     printf("%02X ", Chip.memory[i]);
-    //     if (i != 0x200 && i % 16 == 0)
-    //         printf("\n");
-    // }
-
     //  === Fetch-Decode-Execute Cicle ===
-    while (Chip.PC < 0x228)
+    while (!WindowShouldClose())
     {
-        if (Chip.PC > 4095)
+        if (Chip.PC > 0xFFF)
         {
             printf("Error Program Counter out of range\n");
             return 1;
@@ -43,5 +39,7 @@ int main(int argc, char* argv[])
         // === Decode & Execute ===
         decodeExecute(ChipPtr, instruction);
     }
+
+    CloseWindow();
     return 0;
 }
