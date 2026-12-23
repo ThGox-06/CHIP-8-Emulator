@@ -70,9 +70,15 @@ static void op_1(Chip8* Chip, Instruction instruction)
 
 static void op_3(Chip8* Chip, Instruction instruction)
 {
-
   DEBUG_PRINT("(before)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
   if(Chip->V[instruction.x] == instruction.nn){Chip->PC+=2;}
+  DEBUG_PRINT("(after)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
+}
+
+static void op_4(Chip8* Chip, Instruction instruction)
+{
+  DEBUG_PRINT("(before)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
+  if(Chip->V[instruction.x] != instruction.nn){Chip->PC+=2;}
   DEBUG_PRINT("(after)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
 }
 
@@ -145,7 +151,7 @@ static void op_F(Chip8* Chip, Instruction instruction)
 }
 
 static InstructionFunc InstructionTable[16] =
-    { op_0, op_1, NULL,op_3, NULL,NULL, op_6, op_7, NULL,NULL, op_A,NULL, NULL,op_D, NULL,op_F };
+    { op_0, op_1, NULL,op_3, op_4,NULL, op_6, op_7, NULL,NULL, op_A,NULL, NULL,op_D, NULL,op_F };
 
 void decodeExecute(Chip8* Chip, Instruction instruction)
 {
