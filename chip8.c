@@ -2,8 +2,7 @@
 #include "debug.h"
 #include <raylib.h>
 
-int readRom(Chip8* Chip, char* path)
-{
+int readRom(Chip8* Chip, char* path){
   FILE* fp = fopen(path, "rb");
   if (fp == NULL)
     return -1;
@@ -12,8 +11,7 @@ int readRom(Chip8* Chip, char* path)
   return 0;
 }
 
-Instruction fetch(Chip8* Chip)
-{
+Instruction fetch(Chip8* Chip){
   Instruction inst;
   inst.instruction = (Chip->memory[Chip->PC] << 8) + Chip->memory[Chip->PC + 1];
 
@@ -30,88 +28,82 @@ Instruction fetch(Chip8* Chip)
   return inst;
 }
 
-static void op_0(Chip8* Chip, Instruction instruction)
-{
-  switch (instruction.instruction)
-  {
-  case 0x00E0: /*00E0: Clear screen*/
-  {
-    memset(Chip->screen, 0, sizeof(Chip->screen));
-
-  #ifdef DEBUG
-      for (int r = 0; r < 31; r++)
-      {
-        char row[64];
-        for (int c = 0; c < 63; c++)
-        {
-          row[c] = Chip->screen[r][c] ? '1' : '0';
-        }
-        row[63] = '\0';
-        DEBUG_PRINT("%s", row);
-      }
-  #endif
-    break;
-  }
-  case 0x00EE: /*00EE Return from a subroutine*/
-  {
-    DEBUG_PRINT("NF");
-    break;
-  }
-
+static void op_0(Chip8* Chip, Instruction instruction){
+  switch (instruction.instruction){
+    case 0x00E0: /*00E0: Clear screen*/
+    {
+      memset(Chip->screen, 0, sizeof(Chip->screen));
+      #ifdef DEBUG
+        for (int r = 0; r < 31; r++){
+            char row[64];
+            for (int c = 0; c < 63; c++)
+            {
+              row[c] = Chip->screen[r][c] ? '1' : '0';
+            }
+            row[63] = '\0';
+            DEBUG_PRINT("%s", row);
+          }
+      #endif
+      break;
+    }
+    case 0x00EE: /*00EE Return from a subroutine*/
+    {
+      DEBUG_PRINT("NF");
+      break;
+    }
   }
 }
 
-static void op_1(Chip8* Chip, Instruction instruction)
-{
+static void op_1(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("Instruction:%4X(PC <- nnn) | nnn:%3X | PC(before):%3X", instruction.instruction, instruction.nnn, Chip->PC);
   Chip->PC = instruction.nnn;
   DEBUG_PRINT("PC(now): %3X", Chip->PC);
 }
 
-static void op_3(Chip8* Chip, Instruction instruction)
-{
+static void op_3(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(before)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
   if(Chip->V[instruction.x] == instruction.nn){Chip->PC+=2;}
   DEBUG_PRINT("(after)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
 }
 
-static void op_4(Chip8* Chip, Instruction instruction)
-{
+static void op_4(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(before)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
   if(Chip->V[instruction.x] != instruction.nn){Chip->PC+=2;}
   DEBUG_PRINT("(after)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
 }
 
-static void op_5(Chip8* Chip, Instruction instruction)
-{
+static void op_5(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(before)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
   if(Chip->V[instruction.x] == Chip->V[instruction.y]){Chip->PC+=2;}
   DEBUG_PRINT("(after)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
 }
-static void op_6(Chip8* Chip, Instruction instruction)
-{
+
+static void op_9(Chip8* Chip, Instruction instruction){
+  DEBUG_PRINT("(before)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
+  if(Chip->V[instruction.x] != Chip->V[instruction.y]){Chip->PC+=2;}
+  DEBUG_PRINT("(after)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
+}
+
+static void op_6(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(before)Instruction:%4X(V[x] <- nn) | V[%X] = %X", instruction.instruction, instruction.x, Chip->V[instruction.x]);
   Chip->V[instruction.x] = instruction.nn;
   DEBUG_PRINT("(after)Instruction:%4X(V[x] <- nn) | V[%X] = %X", instruction.instruction, instruction.x, Chip->V[instruction.x]);
 
 }
 
-static void op_7(Chip8* Chip, Instruction instruction)
-{
+static void op_7(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(before)Instruction:%4X(V[x] += nn) | V[%X] = %X", instruction.instruction, instruction.x, Chip->V[instruction.x]);
   Chip->V[instruction.x] += instruction.nn;
   DEBUG_PRINT("(after)Instruction:%4X(V[x] += nn) | V[%X] = %X", instruction.instruction, instruction.x, Chip->V[instruction.x]);
 }
 
-static void op_A(Chip8* Chip, Instruction instruction)
-{
+static void op_A(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(before)Instruction:%4X(I <- nnn) | I:%X", instruction.instruction, Chip->I);
   Chip->I = instruction.nnn;
   DEBUG_PRINT("(after)Instruction:%4X(I <- nnn) | I:%X", instruction.instruction, Chip->I);
 }
 
-static void op_D(Chip8* Chip, Instruction instruction)
-{
+static void op_D(Chip8* Chip, Instruction instruction){
   uint8_t guide;
   uint8_t height = instruction.n;
   uint8_t width = 0x08;
@@ -146,8 +138,7 @@ static void op_D(Chip8* Chip, Instruction instruction)
   #endif
 }
 
-static void op_F(Chip8* Chip, Instruction instruction)
-{
+static void op_F(Chip8* Chip, Instruction instruction){
   switch(instruction.nn)
   {
 
@@ -157,10 +148,9 @@ static void op_F(Chip8* Chip, Instruction instruction)
 }
 
 static InstructionFunc InstructionTable[16] =
-    { op_0, op_1, NULL,op_3, op_4,op_5, op_6, op_7, NULL,NULL, op_A,NULL, NULL,op_D, NULL,op_F };
+    { op_0, op_1, NULL,op_3, op_4,op_5, op_6, op_7, NULL,op_9, op_A,NULL, NULL,op_D, NULL,op_F };
 
-void decodeExecute(Chip8* Chip, Instruction instruction)
-{
+void decodeExecute(Chip8* Chip, Instruction instruction){
   uint8_t opcode = (instruction.instruction >> 12) & 0xF;
 
   if (InstructionTable[opcode])
