@@ -16,3 +16,9 @@ clean:
 	rm -f chip8 $(OBJ)
 
 -include $(OBJ:.o=.d)
+
+ROM=rom/test.ch8
+HEX=test.txt
+
+hexConv:
+	sed 's/#.*//' $(HEX) | xxd -r -p > $(ROM)

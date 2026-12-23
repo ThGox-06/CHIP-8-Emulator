@@ -6,5 +6,5 @@
 
 *.txt
 pruebas.c
-rom/pruebas.ch8*
-rom/mia.ch8
+rom/*.ch8
+rom/*.ch8.*

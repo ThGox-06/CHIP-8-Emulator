@@ -124,32 +124,14 @@ static void op_D(Chip8* Chip, Instruction instruction)
     printf("%s\n", row);
   }
   #endif
-
-  BeginDrawing();
-  ClearBackground(BLACK);
-
-  int const  size = 10;
-  for (int y = 0; y < 32; y++)
-  {
-    for (int x = 0; x < 64; x++)
-    {
-      if (Chip->screen[y][x]) {
-        DrawRectangle(x * size, y * size, size, size, WHITE);
-      }
-      else {
-        DrawRectangle(x * size, y * size, size, size, BLACK);
-      }
-    }
-  }
-  EndDrawing();
-
 }
 
 static void op_F(Chip8* Chip, Instruction instruction)
 {
   switch(instruction.nn)
   {
-    case 0X29:
+
+    case 0X29: //
       Chip->I = Chip->V[instruction.x];
   }
 }

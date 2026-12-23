@@ -13,6 +13,7 @@ int main(int argc, char* argv[])
     InitWindow(640, 320, "CHIP-8");
     SetTargetFPS(60);
 
+    // Fonts:
     // 0
     Chip.memory[0x00] = 0b11110000;
     Chip.memory[0x01] = 0b10010000;
@@ -111,7 +112,6 @@ int main(int argc, char* argv[])
     Chip.memory[0x4F] = 0b10000000;
 
     // === Read Rom ===
-
     if (readRom(ChipPtr, argv[1]) != 0)
     {
         printf("\nError trying to read the ROM\n");
@@ -129,9 +129,6 @@ int main(int argc, char* argv[])
       if (Chip.PC > 0xFFF)
       {
         printf("Error Program Counter out of range\n");
-        int opcion = 0;
-        scanf("%d",&opcion);
-
         return 1;
       }
 
@@ -140,6 +137,24 @@ int main(int argc, char* argv[])
 
       // === Decode & Execute ===
       decodeExecute(ChipPtr, instruction);
+
+      BeginDrawing();
+      ClearBackground(BLACK);
+
+      int const  size = 10;
+      for (int y = 0; y < 32; y++)
+      {
+        for (int x = 0; x < 64; x++)
+        {
+          if (Chip.screen[y][x]) {
+            DrawRectangle(x * size, y * size, size, size, WHITE);
+          }
+          else {
+            DrawRectangle(x * size, y * size, size, size, BLACK);
+          }
+        }
+      }
+      EndDrawing();
     }
 
     CloseWindow();
