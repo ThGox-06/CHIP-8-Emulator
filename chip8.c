@@ -60,6 +60,14 @@ static void op_1(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("PC(now): %3X", Chip->PC);
 }
 
+static void op_2(Chip8* Chip, Instruction instruction){
+  DEBUG_PRINT("(before)| SP=%X | Stack[%X]=%X | PC=%X",Chip->SP,Chip->SP,Chip->stack[Chip->SP],Chip->PC);
+  Chip->stack[Chip->SP] = Chip->PC;
+  Chip->SP+=2;
+  Chip->PC=instruction.nnn;
+  DEBUG_PRINT("(after)| SP=%X | Stack[%X]=%X | PC=%X",Chip->SP,Chip->SP,Chip->stack[Chip->SP],Chip->PC);
+}
+
 static void op_3(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(before)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
   if(Chip->V[instruction.x] == instruction.nn){Chip->PC+=2;}
@@ -148,7 +156,7 @@ static void op_F(Chip8* Chip, Instruction instruction){
 }
 
 static InstructionFunc InstructionTable[16] =
-    { op_0, op_1, NULL,op_3, op_4,op_5, op_6, op_7, NULL,op_9, op_A,NULL, NULL,op_D, NULL,op_F };
+    { op_0, op_1, op_2, op_3, op_4,op_5, op_6, op_7, NULL,op_9, op_A,NULL, NULL,op_D, NULL,op_F };
 
 void decodeExecute(Chip8* Chip, Instruction instruction){
   uint8_t opcode = (instruction.instruction >> 12) & 0xF;
