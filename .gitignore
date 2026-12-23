@@ -1,4 +1,10 @@
-.vscode/
+*.d
+*.o
 *.exe
+/chip8
+/pruebas
+
 *.txt
-pruebas.*
+pruebas.c
+rom/pruebas.ch8*
+rom/mia.ch8

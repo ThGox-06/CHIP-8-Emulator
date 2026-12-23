@@ -1,5 +1,6 @@
 #include "chip8.h"
 #include "debug.h"
+#include <raylib.h>
 
 int readRom(Chip8* Chip, char* path)
 {
@@ -30,7 +31,6 @@ Instruction fetch(Chip8* Chip)
 }
 
 static void op_0(Chip8* Chip, Instruction instruction)
-
 {
   switch (instruction.instruction)
   {
@@ -38,18 +38,18 @@ static void op_0(Chip8* Chip, Instruction instruction)
   {
     memset(Chip->screen, 0, sizeof(Chip->screen));
 
-#ifdef DEBUG
-    for (int r = 0; r < 31; r++)
-    {
-      char row[64];
-      for (int c = 0; c < 63; c++)
+  #ifdef DEBUG
+      for (int r = 0; r < 31; r++)
       {
-        row[c] = Chip->screen[r][c] ? '1' : '0';
+        char row[64];
+        for (int c = 0; c < 63; c++)
+        {
+          row[c] = Chip->screen[r][c] ? '1' : '0';
+        }
+        row[63] = '\0';
+        DEBUG_PRINT("%s", row);
       }
-      row[63] = '\0';
-      DEBUG_PRINT("%s", row);
-    }
-#endif
+  #endif
     break;
   }
   case 0x00EE: /*00EE Return from a subroutine*/
@@ -90,14 +90,79 @@ static void op_A(Chip8* Chip, Instruction instruction)
   DEBUG_PRINT("(after)Instruction:%4X(I <- nnn) | I:%X", instruction.instruction, Chip->I);
 }
 
+static void op_D(Chip8* Chip, Instruction instruction)
+{
+  uint8_t guide;
+  uint8_t height = instruction.n;
+  uint8_t width = 0x08;
+  Chip->V[0xF] = 0;
 
-static InstructionFunc InstructionTable[16] = { op_0, op_1, NULL,NULL, NULL,NULL, op_6, op_7, NULL,NULL, op_A,NULL, NULL,NULL, NULL,NULL };
+  for (uint8_t y = Chip->V[instruction.y];y < Chip->V[instruction.y] + height ;y++)
+  {
+    guide = 7;
+    for (uint8_t x = Chip->V[instruction.x]; x < Chip->V[instruction.x] + width; x++)
+    {
+      if (((Chip->memory[Chip->I] >> guide) & 0x01))
+      {
+        if(Chip->screen[Rango_32(y)][Rango_64(x)] > 0) { Chip->V[0xF] = 1;}
+        Chip->screen[Rango_32(y)][Rango_64(x)] ^= 1;
+      }
+      guide--;
+    }
+    Chip->I += 0x01;
+  }
+
+  #ifdef DEBUG
+  for (int r = 0; r < 31; r++)
+  {
+    char row[64];
+    for (int c = 0; c < 63; c++)
+    {
+      row[c] = Chip->screen[r][c] ? '1' : '0';
+    }
+    row[63] = '\0';
+    printf("%s\n", row);
+  }
+  #endif
+
+  BeginDrawing();
+  ClearBackground(BLACK);
+
+  int const  size = 10;
+  for (int y = 0; y < 32; y++)
+  {
+    for (int x = 0; x < 64; x++)
+    {
+      if (Chip->screen[y][x]) {
+        DrawRectangle(x * size, y * size, size, size, WHITE);
+      }
+      else {
+        DrawRectangle(x * size, y * size, size, size, BLACK);
+      }
+    }
+  }
+  EndDrawing();
+
+}
+
+static void op_F(Chip8* Chip, Instruction instruction)
+{
+  switch(instruction.nn)
+  {
+    case 0X29:
+      Chip->I = Chip->V[instruction.x];
+  }
+}
+
+static InstructionFunc InstructionTable[16] =
+    { op_0, op_1, NULL,NULL, NULL,NULL, op_6, op_7, NULL,NULL, op_A,NULL, NULL,op_D, NULL,op_F };
 
 void decodeExecute(Chip8* Chip, Instruction instruction)
 {
   uint8_t opcode = (instruction.instruction >> 12) & 0xF;
 
-  if (InstructionTable[opcode]) {
+  if (InstructionTable[opcode])
+  {
     DEBUG_PRINT("F: %04X, %X", instruction.instruction, opcode);
     InstructionTable[opcode](Chip, instruction);
   }
@@ -105,7 +170,4 @@ void decodeExecute(Chip8* Chip, Instruction instruction)
   {
     DEBUG_PRINT("NOF: %02X, %X", instruction.instruction, opcode);
   }
-
 }
-
-
