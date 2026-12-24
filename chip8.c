@@ -112,6 +112,10 @@ static void op_8(Chip8* Chip, Instruction instruction){
     case 0x3: /* 8XY3 Set VX to VX XOR VY */
       Chip->V[instruction.x] = Chip->V[instruction.x] ^ Chip->V[instruction.y];
       break;
+    case 0x4: /* 8XY4 Add Vy to Vx, if carry => VF=01, else => VF=00 */
+      Chip->V[instruction.x] += Chip->V[instruction.y];
+      Chip->V[0xF] = Chip->V[instruction.x] >> 8 ? 1 : 0;
+      break;
   }
 }
 
