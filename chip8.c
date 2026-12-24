@@ -50,8 +50,6 @@ static void op_0(Chip8* Chip, Instruction instruction){
       Chip->SP+=2;
       DEBUG_PRINT("(after)| SP=%X | Stack[%X]=%X | PC=%X",Chip->SP,Chip->SP,Chip->stack[Chip->SP],Chip->PC);
       break;
-    default:
-
   }
 }
 
@@ -104,6 +102,9 @@ static void op_8(Chip8* Chip, Instruction instruction){
   switch(instruction.n){
     case 0x0: /* 8XY0 Store the value of register VY in register VX */
       Chip->V[instruction.x] = Chip->V[instruction.y];
+      break;
+    case 0x1:
+      Chip->V[instruction.x] = Chip->V[instruction.x] | Chip->V[instruction.y];
       break;
   }
 }
