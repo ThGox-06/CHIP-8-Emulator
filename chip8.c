@@ -31,7 +31,6 @@ Instruction fetch(Chip8* Chip){
 static void op_0(Chip8* Chip, Instruction instruction){
   switch (instruction.instruction){
     case 0x00E0: /*00E0: Clear screen*/
-    {
       memset(Chip->screen, 0, sizeof(Chip->screen));
       #ifdef DEBUG
         for (int r = 0; r < 31; r++){
@@ -45,12 +44,14 @@ static void op_0(Chip8* Chip, Instruction instruction){
           }
       #endif
       break;
-    }
     case 0x00EE: /*00EE Return from a subroutine*/
-    {
-      DEBUG_PRINT("NF");
+      DEBUG_PRINT("(before)| SP=%X | Stack[%X]=%X | PC=%X",Chip->SP,Chip->SP,Chip->stack[Chip->SP],Chip->PC);
+      Chip->PC = Chip->stack[Chip->SP];
+      Chip->SP+=2;
+      DEBUG_PRINT("(after)| SP=%X | Stack[%X]=%X | PC=%X",Chip->SP,Chip->SP,Chip->stack[Chip->SP],Chip->PC);
       break;
-    }
+    default:
+
   }
 }
 
@@ -62,8 +63,8 @@ static void op_1(Chip8* Chip, Instruction instruction){
 
 static void op_2(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(before)| SP=%X | Stack[%X]=%X | PC=%X",Chip->SP,Chip->SP,Chip->stack[Chip->SP],Chip->PC);
+  Chip->SP-=2;
   Chip->stack[Chip->SP] = Chip->PC;
-  Chip->SP+=2;
   Chip->PC=instruction.nnn;
   DEBUG_PRINT("(after)| SP=%X | Stack[%X]=%X | PC=%X",Chip->SP,Chip->SP,Chip->stack[Chip->SP],Chip->PC);
 }
