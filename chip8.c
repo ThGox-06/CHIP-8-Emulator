@@ -103,8 +103,11 @@ static void op_8(Chip8* Chip, Instruction instruction){
     case 0x0: /* 8XY0 Store the value of register VY in register VX */
       Chip->V[instruction.x] = Chip->V[instruction.y];
       break;
-    case 0x1:
+    case 0x1: /* 8XY1 Set VX to VX OR VY */
       Chip->V[instruction.x] = Chip->V[instruction.x] | Chip->V[instruction.y];
+      break;
+    case 0x2: /* 8XY2 Set VX to VX AND VY */
+      Chip->V[instruction.x] = Chip->V[instruction.x] & Chip->V[instruction.y];
       break;
   }
 }
