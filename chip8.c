@@ -114,15 +114,19 @@ static void op_8(Chip8* Chip, Instruction instruction){
       break;
     case 0x4: /* 8XY4 Add Vy to Vx, if carry => VF=01, else => VF=00 */
       Chip->V[instruction.x] += Chip->V[instruction.y];
-      Chip->V[0xF] = Chip->V[instruction.x] >> 8 ? 1 : 0;
+      Chip->V[0xF] = Chip->V[instruction.x] >> 8 ? 0x01 : 0x00;
       break;
-    case 0x5: /* 8XY5 Vx = Vy - Vx, if borrow then Vf=0, else Vf=1 */
-      Chip->V[0xF] = Chip->V[instruction.x] > Chip->V[instruction.y] ? 0 : 1;
+    case 0x5: /* 8XY5 Vx = Vy - Vx, if borrow then Vf=00, else Vf=01 */
+      Chip->V[0xF] = Chip->V[instruction.x] > Chip->V[instruction.y] ? 0x00 : 0x01;
       Chip->V[instruction.x] -= Chip->V[instruction.y];
       break;
     case 0x6: /* 8XY6 Vx = Vy shifted right one bit, VF = least significant bit prior to the shift  */
       Chip->V[0xF] = Chip->V[instruction.y] & 0x01;
       Chip->V[instruction.x] = Chip->V[instruction.y] >> 1;
+      break;
+    case 0x7: /* 8XY7 Vx = Vy - Vx, if borrow then Vf=00, else Vf=01 */
+      Chip->V[0xF] = Chip->V[instruction.y] < Chip->V[instruction.x] ? 0x00 : 0x01;
+      Chip->V[instruction.x] = Chip->V[instruction.y] - Chip->V[instruction.x];
       break;
   }
 }
