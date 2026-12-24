@@ -87,12 +87,6 @@ static void op_5(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(after)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
 }
 
-static void op_9(Chip8* Chip, Instruction instruction){
-  DEBUG_PRINT("(before)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
-  if(Chip->V[instruction.x] != Chip->V[instruction.y]){Chip->PC+=2;}
-  DEBUG_PRINT("(after)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
-}
-
 static void op_6(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(before)Instruction:%4X(V[x] <- nn) | V[%X] = %X", instruction.instruction, instruction.x, Chip->V[instruction.x]);
   Chip->V[instruction.x] = instruction.nn;
@@ -104,6 +98,20 @@ static void op_7(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(before)Instruction:%4X(V[x] += nn) | V[%X] = %X", instruction.instruction, instruction.x, Chip->V[instruction.x]);
   Chip->V[instruction.x] += instruction.nn;
   DEBUG_PRINT("(after)Instruction:%4X(V[x] += nn) | V[%X] = %X", instruction.instruction, instruction.x, Chip->V[instruction.x]);
+}
+
+static void op_8(Chip8* Chip, Instruction instruction){
+  switch(instruction.n){
+    case 0x0: /* 8XY0 Store the value of register VY in register VX */
+      Chip->V[instruction.x] = Chip->V[instruction.y];
+      break;
+  }
+}
+
+static void op_9(Chip8* Chip, Instruction instruction){
+  DEBUG_PRINT("(before)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
+  if(Chip->V[instruction.x] != Chip->V[instruction.y]){Chip->PC+=2;}
+  DEBUG_PRINT("(after)| V[%X] | NN=%X | PC=%X",instruction.x,instruction.nn,Chip->PC);
 }
 
 static void op_A(Chip8* Chip, Instruction instruction){
@@ -157,7 +165,7 @@ static void op_F(Chip8* Chip, Instruction instruction){
 }
 
 static InstructionFunc InstructionTable[16] =
-    { op_0, op_1, op_2, op_3, op_4,op_5, op_6, op_7, NULL,op_9, op_A,NULL, NULL,op_D, NULL,op_F };
+    { op_0, op_1, op_2, op_3, op_4,op_5, op_6, op_7, op_8, op_9, op_A,NULL, NULL,op_D, NULL,op_F };
 
 void decodeExecute(Chip8* Chip, Instruction instruction){
   uint8_t opcode = (instruction.instruction >> 12) & 0xF;
