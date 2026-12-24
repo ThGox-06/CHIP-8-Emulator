@@ -116,6 +116,10 @@ static void op_8(Chip8* Chip, Instruction instruction){
       Chip->V[instruction.x] += Chip->V[instruction.y];
       Chip->V[0xF] = Chip->V[instruction.x] >> 8 ? 1 : 0;
       break;
+    case 0x5: /* 8XY5 Vx = Vy - Vx, if borrow then Vf=0, else Vf=1 */
+      Chip->V[0xF] = Chip->V[instruction.x] > Chip->V[instruction.y] ? 0 : 1;
+      Chip->V[instruction.x] -= Chip->V[instruction.y];
+      break;
   }
 }
 
