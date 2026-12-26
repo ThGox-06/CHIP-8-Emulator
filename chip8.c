@@ -127,6 +127,10 @@ static void op_8(Chip8* Chip, Instruction instruction){
       Chip->V[0xF] = Chip->V[instruction.y] < Chip->V[instruction.x] ? 0x00 : 0x01;
       Chip->V[instruction.x] = Chip->V[instruction.y] - Chip->V[instruction.x];
       break;
+    case 0xE: /* 8XYE Vx = Vy shifted left one bit, VF = most significant bit prior to the shift */
+      Chip->V[0xF] = Chip->V[instruction.y] & 0x80;
+      Chip->V[instruction.x] = Chip->V[instruction.y] << 1;
+      break;
   }
 }
 
