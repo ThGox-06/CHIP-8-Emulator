@@ -185,8 +185,12 @@ static void op_F(Chip8* Chip, Instruction instruction){
   switch(instruction.nn)
   {
 
-    case 0X29: //
+    case 0x07: /* FX07 Vx = delayTimer */
+      Chip->V[instruction.x] = Chip->delayTimer;
+      break;
+    case 0X29: /* FX29 I = Vx */
       Chip->I = Chip->V[instruction.x];
+      break;
   }
 }
 
