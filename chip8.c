@@ -1,6 +1,5 @@
 #include "chip8.h"
 #include "debug.h"
-#include <raylib.h>
 
 int readRom(Chip8* Chip, char* path){
   FILE* fp = fopen(path, "rb");
