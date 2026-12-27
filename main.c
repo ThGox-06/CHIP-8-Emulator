@@ -126,12 +126,13 @@ int main(int argc, char* argv[]){
       return 1;
     }
 
-    // === Fetch ===
-    instruction = fetch(ChipPtr);
+    for(int x = 0; x < 11; x++){
+      // === Fetch ===
+      instruction = fetch(ChipPtr);
 
-    // === Decode & Execute ===
-    decodeExecute(ChipPtr, instruction);
-
+      // === Decode & Execute ===
+      decodeExecute(ChipPtr, instruction);
+    }
     BeginDrawing();
     ClearBackground(BLACK);
 
