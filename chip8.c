@@ -191,6 +191,34 @@ static void op_F(Chip8* Chip, Instruction instruction){
     case 0X29: /* FX29 I = Vx */
       Chip->I = Chip->V[instruction.x];
       break;
+    case 0x33: /* FX33  I:Hundreds (I + 1):tens (I + 2):units <- binary-coded decimal Vx value*/
+      uint8_t num = Chip->V[instruction.x];
+
+      DEBUG_PRINT("(before)num=%d;mem[%X]=%d;mem[%X]=%d;mem[%X]=%d",
+        num,
+        Chip->I,Chip->memory[Chip->I],
+        Chip->I+1,Chip->memory[Chip->I+1],
+        Chip->I+2,Chip->memory[Chip->I+2]);
+
+      uint8_t units = num % 10;
+
+      num = (num - units)/10;
+      uint8_t tens = num % 10;
+
+      num = (num - tens)/10;
+      uint8_t hundreds = num % 10;
+
+      Chip->memory[Chip->I]   = hundreds;
+      Chip->memory[Chip->I+1] = tens;
+      Chip->memory[Chip->I+2] = units;
+
+      DEBUG_PRINT("(after)num=%d;mem[%X]=%d;mem[%X]=%d;mem[%X]=%d",
+        num,
+        Chip->I,Chip->memory[Chip->I],
+        Chip->I+1,Chip->memory[Chip->I+1],
+        Chip->I+2,Chip->memory[Chip->I+2]);
+
+      break;
   }
 }
 
