@@ -148,6 +148,7 @@ static void op_A(Chip8* Chip, Instruction instruction){
 
 static void op_D(Chip8* Chip, Instruction instruction){
   uint8_t guide;
+  uint8_t index = 0;
   uint8_t height = instruction.n;
   uint8_t width = 0x08;
   Chip->V[0xF] = 0;
@@ -157,14 +158,15 @@ static void op_D(Chip8* Chip, Instruction instruction){
     guide = 7;
     for (uint8_t x = Chip->V[instruction.x]; x < Chip->V[instruction.x] + width; x++)
     {
-      if (((Chip->memory[Chip->I] >> guide) & 0x01))
+      if (((Chip->memory[Chip->I+index] >> guide) & 0x01))
       {
         if(Chip->screen[Rango_32(y)][Rango_64(x)] > 0) { Chip->V[0xF] = 1;}
         Chip->screen[Rango_32(y)][Rango_64(x)] ^= 1;
       }
       guide--;
     }
-    Chip->I += 0x01;
+
+    index += 0x01;
   }
 
   #ifdef DEBUG
