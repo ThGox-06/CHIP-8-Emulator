@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include <string.h>
 #include <stdio.h>
-
+#include <stdlib.h>
 
 
 #define DISPLAY_WIDTH 64

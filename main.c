@@ -1,5 +1,6 @@
 #include "chip8.h"
 #include <raylib.h>
+#include <time.h>
 
 int main(int argc, char* argv[]){
   Chip8 Chip;
@@ -7,7 +8,10 @@ int main(int argc, char* argv[]){
   Chip.PC = 0x200;
   Chip.SP = 0x00F;
 
+  srand(time(NULL));
+
   Instruction instruction;
+
 
   InitWindow(640, 320, "CHIP-8");
   SetTargetFPS(60);
