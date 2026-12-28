@@ -121,7 +121,7 @@ int main(int argc, char* argv[]){
 
   //  === Fetch-Decode-Execute Cicle ===
   while (!WindowShouldClose()){
-    if (Chip.PC > 0xFFF){
+    if (Chip.PC > 0xFFE){
       printf("Error Program Counter out of range\n");
       return 1;
     }
