@@ -222,7 +222,15 @@ static void op_F(Chip8* Chip, Instruction instruction){
         Chip->I+2,Chip->memory[Chip->I+2]);
 
       break;
-    case 0x65: /* FX65 Fill V0 to Vx inclusive with values stored in memory starting at address I. I is se to I+X+1 after operation */
+    case 0x55: /* FX55  Store the values of registers V0 to VX inclusive in memory starting at address. I is set to I + X + 1 after operation I */
+      for(int register_index = 0; register_index <=instruction.x; register_index++){
+        DEBUG_PRINT("(before)V[%d]=%X",register_index,Chip->V[register_index]);
+        Chip->memory[Chip->I] = Chip->V[register_index];
+        DEBUG_PRINT("(after)V[%d]=%X",register_index,Chip->V[register_index]);
+        Chip->I++;
+      }
+      break;
+    case 0x65: /* FX65 Fill V0 to Vx inclusive with values stored in memory starting at address I. I is set to I+X+1 after operation */
       for(int register_index = 0; register_index <=instruction.x; register_index++){
         DEBUG_PRINT("(before)V[%d]=%X",register_index,Chip->V[register_index]);
         Chip->V[register_index] = Chip->memory[Chip->I];
