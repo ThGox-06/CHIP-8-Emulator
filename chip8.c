@@ -190,6 +190,9 @@ static void op_F(Chip8* Chip, Instruction instruction){
     case 0x07: /* FX07 Vx = delayTimer */
       Chip->V[instruction.x] = Chip->delayTimer;
       break;
+    case 0x1E: /* FX1E Add the value stored in register VX to register I */
+      Chip->I += Chip->V[instruction.x];
+      break;
     case 0X29: /* FX29 I = Vx */
       Chip->I = Chip->V[instruction.x];
       break;
@@ -231,6 +234,7 @@ static void op_F(Chip8* Chip, Instruction instruction){
       }
       break;
     case 0x65: /* FX65 Fill V0 to Vx inclusive with values stored in memory starting at address I. I is set to I+X+1 after operation */
+
       for(int register_index = 0; register_index <=instruction.x; register_index++){
         DEBUG_PRINT("(before)V[%d]=%X",register_index,Chip->V[register_index]);
         Chip->V[register_index] = Chip->memory[Chip->I];
@@ -239,6 +243,7 @@ static void op_F(Chip8* Chip, Instruction instruction){
       }
       break;
   }
+
 }
 
 static InstructionFunc InstructionTable[16] =
