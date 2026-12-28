@@ -194,6 +194,7 @@ static void op_F(Chip8* Chip, Instruction instruction){
       Chip->I = Chip->V[instruction.x];
       break;
     case 0x33: /* FX33  I:Hundreds (I + 1):tens (I + 2):units <- binary-coded decimal Vx value*/
+
       uint8_t num = Chip->V[instruction.x];
 
       DEBUG_PRINT("(before)num=%d;mem[%X]=%d;mem[%X]=%d;mem[%X]=%d",
@@ -220,6 +221,14 @@ static void op_F(Chip8* Chip, Instruction instruction){
         Chip->I+1,Chip->memory[Chip->I+1],
         Chip->I+2,Chip->memory[Chip->I+2]);
 
+      break;
+    case 0x65: /* FX65 Fill V0 to Vx inclusive with values stored in memory starting at address I. I is se to I+X+1 after operation */
+      for(int register_index = 0; register_index <=instruction.x; register_index++){
+        DEBUG_PRINT("(before)V[%d]=%X",register_index,Chip->V[register_index]);
+        Chip->V[register_index] = Chip->memory[Chip->I];
+        DEBUG_PRINT("(after)V[%d]=%X",register_index,Chip->V[register_index]);
+        Chip->I++;
+      }
       break;
   }
 }
