@@ -190,6 +190,9 @@ static void op_F(Chip8* Chip, Instruction instruction){
     case 0x07: /* FX07 Vx = delayTimer */
       Chip->V[instruction.x] = Chip->delayTimer;
       break;
+    case 0x15: /* FX15 Set the delay timer to the value of register VX */
+      Chip->delayTimer = Chip->V[instruction.x];
+      break;
     case 0x1E: /* FX1E Add the value stored in register VX to register I */
       Chip->I += Chip->V[instruction.x];
       break;
