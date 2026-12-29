@@ -147,6 +147,7 @@ static void op_A(Chip8* Chip, Instruction instruction){
 }
 
 static void op_C(Chip8* Chip, Instruction instruction){
+  /* CXNN Set VX to a random number with a mask of NN */
   DEBUG_PRINT("(before)Vx=%X,NN=%X",Chip->V[instruction.x],instruction.nn);
   Chip->V[instruction.x] = (rand() % instruction.nn) & instruction.nn;
   DEBUG_PRINT("(after)Vx=%X,NN=%X",Chip->V[instruction.x],instruction.nn);
