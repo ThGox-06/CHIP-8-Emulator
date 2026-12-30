@@ -193,7 +193,63 @@ static void op_D(Chip8* Chip, Instruction instruction){
 static void op_F(Chip8* Chip, Instruction instruction){
   switch(instruction.nn)
   {
-
+	  case 0x0A: /* FX0A Vx = keypress*/
+	    DEBUG_PRINT("(before)KeyPressed=%d|V%X=%d",Chip->key_pressed,instruction.x,Chip->V[instruction.x]);
+      switch(Chip->key_pressed){
+        case 88:
+          Chip->V[instruction.x] = 0x00;
+          break;
+        case 49: 
+          Chip->V[instruction.x] = 0x01; 
+          break;
+        case 50:
+          Chip->V[instruction.x] = 0x02; 
+          break;
+        case 51:
+          Chip->V[instruction.x] = 0x03;
+          break;
+        case 81:
+          Chip->V[instruction.x] = 0x04;
+          break;
+        case 87: 
+          Chip->V[instruction.x] = 0x05; 
+          break;
+        case 69:
+          Chip->V[instruction.x] = 0x06; 
+          break;
+        case 65:
+          Chip->V[instruction.x] = 0x07;
+          break;
+        case 83:
+          Chip->V[instruction.x] = 0x08;
+          break;
+        case 68: 
+          Chip->V[instruction.x] = 0x09; 
+          break;
+        case 90:
+          Chip->V[instruction.x] = 0x0A; 
+          break;
+        case 67: 
+          Chip->V[instruction.x] = 0x0B;
+          break;
+        case 52:
+          Chip->V[instruction.x] = 0x0C;
+          break;
+        case 82: 
+          Chip->V[instruction.x] = 0x0D; 
+          break;
+        case 70:
+          Chip->V[instruction.x] = 0x0E; 
+          break;
+        case 86:
+          Chip->V[instruction.x] = 0x0F;
+          break;
+        default:
+          Chip->PC -= 2;
+          break;
+      }
+      DEBUG_PRINT("(after)KeyPressed=%d|V%X=%d",Chip->key_pressed,instruction.x,Chip->V[instruction.x]);
+	    break;
     case 0x07: /* FX07 Vx = delayTimer */
       Chip->V[instruction.x] = Chip->delayTimer;
       break;

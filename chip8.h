@@ -24,6 +24,7 @@ typedef struct
     uint8_t soundTimer;
     uint8_t V[16];
     bool screen[DISPLAY_HEIGHT][DISPLAY_WIDTH];
+    uint16_t key_pressed;
 } Chip8;
 
 typedef struct

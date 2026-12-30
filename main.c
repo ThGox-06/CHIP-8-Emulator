@@ -7,7 +7,7 @@ int main(int argc, char* argv[]){
   Chip8* ChipPtr = &Chip;
   Chip.PC = 0x200;
   Chip.SP = 0x00F;
-
+  Chip.key_pressed = 0x0;
   srand(time(NULL));
 
   Instruction instruction;
@@ -130,10 +130,10 @@ int main(int argc, char* argv[]){
       return 1;
     }
 
+    Chip.key_pressed = GetKeyPressed();
     for(int x = 0; x < 11; x++){
       // === Fetch ===
       instruction = fetch(ChipPtr);
-
       // === Decode & Execute ===
       decodeExecute(ChipPtr, instruction);
     }
