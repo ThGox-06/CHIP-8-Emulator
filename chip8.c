@@ -146,6 +146,12 @@ static void op_A(Chip8* Chip, Instruction instruction){
   DEBUG_PRINT("(after)Instruction:%4X(I <- nnn) | I:%X", instruction.instruction, Chip->I);
 }
 
+static void op_B(Chip8* Chip, Instruction instruction){
+  DEBUG_PRINT("(before)V[0]=%X|NNN=%X|PC=%X",Chip->V[0],instruction.nnn,Chip->PC);
+  Chip->PC = Chip->V[0] + instruction.nnn;
+  DEBUG_PRINT("(after )V[0]=%X|NNN=%X|PC=%X",Chip->V[0],instruction.nnn,Chip->PC);
+}
+
 static void op_C(Chip8* Chip, Instruction instruction){
   /* CXNN Set VX to a random number with a mask of NN */
   DEBUG_PRINT("(before)Vx=%X,NN=%X",Chip->V[instruction.x],instruction.nn);
@@ -310,7 +316,7 @@ static void op_F(Chip8* Chip, Instruction instruction){
 }
 
 static InstructionFunc InstructionTable[16] =
-    { op_0, op_1, op_2, op_3, op_4,op_5, op_6, op_7, op_8, op_9, op_A, NULL, op_C, op_D, op_E, op_F };
+    { op_0, op_1, op_2, op_3, op_4,op_5, op_6, op_7, op_8, op_9, op_A, op_B, op_C, op_D, op_E, op_F };
 
 void decodeExecute(Chip8* Chip, Instruction instruction){
   uint8_t opcode = (instruction.instruction >> 12) & 0xF;
