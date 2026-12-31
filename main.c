@@ -3,18 +3,23 @@
 #include <time.h>
 
 int main(int argc, char* argv[]){
-  Chip8 Chip;
+  Chip8 Chip = {0};
   Chip8* ChipPtr = &Chip;
   Chip.PC = 0x200;
   Chip.SP = 0x00F;
-  Chip.key_pressed = 0x0;
   srand(time(NULL));
 
   Instruction instruction;
 
+  int raylib_keys[16] = {KEY_X,KEY_ONE,KEY_TWO,
+                        KEY_THREE,KEY_Q,KEY_W,
+                        KEY_E,KEY_A,KEY_S,
+                        KEY_D,KEY_Z,KEY_C,
+                        KEY_FOUR,KEY_R,KEY_F,KEY_V};
 
   InitWindow(640, 320, "CHIP-8");
   SetTargetFPS(60);
+  SetExitKey(KEY_ESCAPE);
 
   // Fonts:
   // 0
@@ -124,22 +129,88 @@ int main(int argc, char* argv[]){
   }
 
   //  === Fetch-Decode-Execute Cicle ===
-  while (!WindowShouldClose()){
+  while(!WindowShouldClose()){
     if (Chip.PC > 0xFFE){
       printf("Error Program Counter out of range\n");
       return 1;
     }
 
-    Chip.key_pressed = GetKeyPressed();
+    for(int k = 0; k < 16; k++){
+      if(IsKeyDown(raylib_keys[k])){
+        Chip.keys[k] = true;
+      }
+      else if(IsKeyUp(raylib_keys[k])){
+        Chip.keys[k] = false;
+      }
+    }
+
+    switch(GetKeyPressed()){
+      case KEY_X:
+        Chip.key_pressed = 0x00;
+        break;
+      case KEY_ONE: 
+        Chip.key_pressed = 0x01; 
+        break;
+      case KEY_TWO:
+        Chip.key_pressed = 0x02; 
+        break;
+      case KEY_THREE:
+        Chip.key_pressed = 0x03;
+        break;
+      case KEY_Q:
+        Chip.key_pressed = 0x04;
+        break;
+      case KEY_W: 
+        Chip.key_pressed = 0x05; 
+        break;
+      case KEY_E:
+        Chip.key_pressed = 0x06; 
+        break;
+      case KEY_A:
+        Chip.key_pressed = 0x07;
+        break;
+      case KEY_S:
+        Chip.key_pressed = 0x08;
+        break;
+      case KEY_D: 
+        Chip.key_pressed = 0x09; 
+        break;
+      case KEY_Z:
+        Chip.key_pressed = 0x0A; 
+        break;
+      case KEY_C: 
+        Chip.key_pressed = 0x0B;
+        break;
+      case KEY_FOUR:
+        Chip.key_pressed = 0x0C;
+        break;
+      case KEY_R: 
+        Chip.key_pressed = 0x0D; 
+        break;
+      case KEY_F:
+        Chip.key_pressed = 0x0E; 
+        break;
+      case KEY_V:
+        Chip.key_pressed = 0x0F;
+        break;
+      default:
+        Chip.key_pressed = 0xFF;
+        break;
+    }
+
+    
+  
     for(int x = 0; x < 11; x++){
       // === Fetch ===
       instruction = fetch(ChipPtr);
       // === Decode & Execute ===
       decodeExecute(ChipPtr, instruction);
     }
+
     BeginDrawing();
     ClearBackground(BLACK);
 
+    
     int const  size = 10;
     for (int y = 0; y < 32; y++){
       for (int x = 0; x < 64; x++){
@@ -151,6 +222,8 @@ int main(int argc, char* argv[]){
         }
       }
     }
+
+    
     EndDrawing();
   }
 

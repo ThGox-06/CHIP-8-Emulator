@@ -25,6 +25,7 @@ typedef struct
     uint8_t V[16];
     bool screen[DISPLAY_HEIGHT][DISPLAY_WIDTH];
     uint16_t key_pressed;
+    bool keys[16];
 } Chip8;
 
 typedef struct

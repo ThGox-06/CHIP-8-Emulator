@@ -190,64 +190,56 @@ static void op_D(Chip8* Chip, Instruction instruction){
   #endif
 }
 
+static void op_E(Chip8* Chip, Instruction instruction){
+  DEBUG_PRINT("(before)|KeyPressed=%d|V[%X]=%d|PC=%X",
+  Chip->key_pressed,
+  instruction.x,
+  Chip->V[instruction.x],
+  Chip->PC);
+
+  #ifdef DEBUG
+  for(int key = 0; key < 15; key++){
+    DEBUG_PRINT("(before)V[%X]=%d",key,Chip->keys[key]);
+  }
+  #endif
+
+  switch(instruction.nn){
+    case 0x9E: /* Skip the following instruction if the key corresponding to the hex value currently stored in register VX is pressed */
+      if(Chip->keys[Chip->V[instruction.x]]) {
+        Chip->PC += 2;
+      }
+      break;
+    case 0xA1:
+      if(!Chip->keys[Chip->V[instruction.x]]) {
+        Chip->PC += 2;
+      }
+      break;
+  }
+
+  DEBUG_PRINT("(after )|KeyPressed=%d|V[%X]=%d|PC=%X",
+  Chip->key_pressed,
+  instruction.x,
+  Chip->V[instruction.x],
+  Chip->PC);
+
+  #ifdef DEBUG
+    for(int key = 0; key < 15; key++){
+      DEBUG_PRINT("(before)V[%X]=%d",key,Chip->keys[key]);
+    }
+  #endif
+}
+
 static void op_F(Chip8* Chip, Instruction instruction){
   switch(instruction.nn)
   {
 	  case 0x0A: /* FX0A Vx = keypress*/
 	    DEBUG_PRINT("(before)KeyPressed=%d|V%X=%d",Chip->key_pressed,instruction.x,Chip->V[instruction.x]);
-      switch(Chip->key_pressed){
-        case 88:
-          Chip->V[instruction.x] = 0x00;
-          break;
-        case 49: 
-          Chip->V[instruction.x] = 0x01; 
-          break;
-        case 50:
-          Chip->V[instruction.x] = 0x02; 
-          break;
-        case 51:
-          Chip->V[instruction.x] = 0x03;
-          break;
-        case 81:
-          Chip->V[instruction.x] = 0x04;
-          break;
-        case 87: 
-          Chip->V[instruction.x] = 0x05; 
-          break;
-        case 69:
-          Chip->V[instruction.x] = 0x06; 
-          break;
-        case 65:
-          Chip->V[instruction.x] = 0x07;
-          break;
-        case 83:
-          Chip->V[instruction.x] = 0x08;
-          break;
-        case 68: 
-          Chip->V[instruction.x] = 0x09; 
-          break;
-        case 90:
-          Chip->V[instruction.x] = 0x0A; 
-          break;
-        case 67: 
-          Chip->V[instruction.x] = 0x0B;
-          break;
-        case 52:
-          Chip->V[instruction.x] = 0x0C;
-          break;
-        case 82: 
-          Chip->V[instruction.x] = 0x0D; 
-          break;
-        case 70:
-          Chip->V[instruction.x] = 0x0E; 
-          break;
-        case 86:
-          Chip->V[instruction.x] = 0x0F;
-          break;
-        default:
-          Chip->PC -= 2;
-          break;
+      if(Chip->key_pressed == 0xFF){
+        Chip->PC -= 2;
+        break;
       }
+      Chip->V[instruction.x] = Chip->key_pressed;
+      Chip->key_pressed = 0xFF;
       DEBUG_PRINT("(after)KeyPressed=%d|V%X=%d",Chip->key_pressed,instruction.x,Chip->V[instruction.x]);
 	    break;
     case 0x07: /* FX07 Vx = delayTimer */
@@ -318,7 +310,7 @@ static void op_F(Chip8* Chip, Instruction instruction){
 }
 
 static InstructionFunc InstructionTable[16] =
-    { op_0, op_1, op_2, op_3, op_4,op_5, op_6, op_7, op_8, op_9, op_A,NULL, op_C,op_D, NULL,op_F };
+    { op_0, op_1, op_2, op_3, op_4,op_5, op_6, op_7, op_8, op_9, op_A, NULL, op_C, op_D, op_E, op_F };
 
 void decodeExecute(Chip8* Chip, Instruction instruction){
   uint8_t opcode = (instruction.instruction >> 12) & 0xF;
