@@ -204,6 +204,10 @@ int main(int argc, char* argv[]){
       instruction = fetch(ChipPtr);
       // === Decode & Execute ===
       decodeExecute(ChipPtr, instruction);
+
+      if(((instruction.instruction >> 12) & 0xF) == 0xD ){
+        break;
+      }
     }
 
     if(Chip.key_pressed != 0xFF && !Chip.keys[Chip.key_pressed]){
@@ -212,7 +216,6 @@ int main(int argc, char* argv[]){
     
     BeginDrawing();
     ClearBackground(BLACK);
-    
     
     int const  size = 10;
     for (int y = 0; y < 32; y++){
@@ -226,9 +229,8 @@ int main(int argc, char* argv[]){
       }
     }
 
-
-    
     update_timers(ChipPtr);
+    
     EndDrawing();
   }
 
