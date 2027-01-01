@@ -17,6 +17,8 @@ int main(int argc, char* argv[]){
                         KEY_D,KEY_Z,KEY_C,
                         KEY_FOUR,KEY_R,KEY_F,KEY_V};
 
+  Chip.key_pressed = 0xFF;
+
   InitWindow(640, 320, "CHIP-8");
   SetTargetFPS(60);
   SetExitKey(KEY_ESCAPE);
@@ -193,9 +195,6 @@ int main(int argc, char* argv[]){
       case KEY_V:
         Chip.key_pressed = 0x0F;
         break;
-      default:
-        Chip.key_pressed = 0xFF;
-        break;
     }
 
     
@@ -206,7 +205,10 @@ int main(int argc, char* argv[]){
       // === Decode & Execute ===
       decodeExecute(ChipPtr, instruction);
     }
-    
+
+    if(Chip.key_pressed != 0xFF && !Chip.keys[Chip.key_pressed]){
+      Chip.key_pressed = 0xFF;
+    }
     BeginDrawing();
     ClearBackground(BLACK);
     

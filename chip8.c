@@ -250,7 +250,7 @@ static void op_F(Chip8* Chip, Instruction instruction){
   {
 	  case 0x0A: /* FX0A Vx = keypress*/
 	    DEBUG_PRINT("(before)KeyPressed=%d|V%X=%d",Chip->key_pressed,instruction.x,Chip->V[instruction.x]);
-      if(Chip->key_pressed == 0xFF){
+      if(Chip->key_pressed == 0xFF || Chip->keys[Chip->key_pressed]){
         Chip->PC -= 2;
         break;
       }
