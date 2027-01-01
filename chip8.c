@@ -27,7 +27,7 @@ Instruction fetch(Chip8* Chip){
   return inst;
 }
 
-void update_timers(Chip8* Chip){
+void updateTimers(Chip8* Chip){
   if(Chip->delayTimer > 0){
     Chip->delayTimer--;
   }
@@ -35,6 +35,10 @@ void update_timers(Chip8* Chip){
   if(Chip->soundTimer > 0){
       Chip->soundTimer--;
   }
+}
+
+bool isSoundTimerZero(Chip8* Chip){
+  return Chip->soundTimer == 0;
 }
 
 static void op_0(Chip8* Chip, Instruction instruction){

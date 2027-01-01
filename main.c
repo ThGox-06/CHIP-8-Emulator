@@ -2,6 +2,8 @@
 #include <raylib.h>
 #include <time.h>
 
+Sound generateBeep();
+
 int main(int argc, char* argv[]){
   Chip8 Chip = {0};
   Chip8* ChipPtr = &Chip;
@@ -22,6 +24,8 @@ int main(int argc, char* argv[]){
   InitWindow(640, 320, "CHIP-8");
   SetTargetFPS(60);
   SetExitKey(KEY_ESCAPE);
+
+  Sound beep_sound = generateBeep();
 
   // Fonts:
   // 0
@@ -197,8 +201,6 @@ int main(int argc, char* argv[]){
         break;
     }
 
-    
-  
     for(int x = 0; x < 11; x++){
       // === Fetch ===
       instruction = fetch(ChipPtr);
@@ -229,11 +231,47 @@ int main(int argc, char* argv[]){
       }
     }
 
-    update_timers(ChipPtr);
+    
+
+
+    if(isSoundTimerZero(ChipPtr)){
+      StopSound(beep_sound);
+    }
+    else if(!IsSoundPlaying(beep_sound)){
+      PlaySound(beep_sound);
+    }
+
+    updateTimers(ChipPtr);
     
     EndDrawing();
   }
 
+  UnloadSound(beep_sound);
+  CloseAudioDevice();
   CloseWindow();
   return 0;
+}
+
+Sound generateBeep(){
+  short samples[SAMPLE_RATE];
+
+  int amplitude = AMPLITUDE;
+  for(int i = 0; i < SAMPLE_RATE ; i++){
+    if(i % HALF_PERIOD  == 0){
+      amplitude *= -1;
+    }
+    samples[i] = amplitude;
+  }
+
+  Wave beep_wave;
+
+  beep_wave.frameCount = 44100;
+  beep_wave.sampleRate = SAMPLE_RATE;
+  beep_wave.sampleSize = 8;
+  beep_wave.channels = 1;
+  beep_wave.data = samples;
+
+  InitAudioDevice();
+  return LoadSoundFromWave(beep_wave);
+
 }
