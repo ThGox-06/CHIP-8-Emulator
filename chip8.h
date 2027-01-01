@@ -43,5 +43,6 @@ typedef void (*InstructionFunc)(Chip8* Chip, Instruction instruction);
 int readRom(Chip8* Chip, char* path);
 Instruction fetch(Chip8* Chip);
 void decodeExecute(Chip8* Chip, Instruction instruction);
+void update_timers(Chip8* Chip);
 
 #endif

@@ -27,6 +27,16 @@ Instruction fetch(Chip8* Chip){
   return inst;
 }
 
+void update_timers(Chip8* Chip){
+  if(Chip->delayTimer > 0){
+    Chip->delayTimer--;
+  }
+
+  if(Chip->soundTimer > 0){
+      Chip->soundTimer--;
+  }
+}
+
 static void op_0(Chip8* Chip, Instruction instruction){
   switch (instruction.instruction){
     case 0x00E0: /*00E0: Clear screen*/

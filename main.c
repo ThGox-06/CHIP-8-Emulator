@@ -134,7 +134,7 @@ int main(int argc, char* argv[]){
       printf("Error Program Counter out of range\n");
       return 1;
     }
-
+    
     for(int k = 0; k < 16; k++){
       if(IsKeyDown(raylib_keys[k])){
         Chip.keys[k] = true;
@@ -206,10 +206,10 @@ int main(int argc, char* argv[]){
       // === Decode & Execute ===
       decodeExecute(ChipPtr, instruction);
     }
-
+    
     BeginDrawing();
     ClearBackground(BLACK);
-
+    
     
     int const  size = 10;
     for (int y = 0; y < 32; y++){
@@ -223,7 +223,9 @@ int main(int argc, char* argv[]){
       }
     }
 
+
     
+    update_timers(ChipPtr);
     EndDrawing();
   }
 
