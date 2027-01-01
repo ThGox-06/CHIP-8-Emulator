@@ -108,6 +108,7 @@ static void op_7(Chip8* Chip, Instruction instruction){
 }
 
 static void op_8(Chip8* Chip, Instruction instruction){
+  uint8_t carry = 0;
   switch(instruction.n){
     case 0x0: /* 8XY0 Store the value of register VY in register VX */
       Chip->V[instruction.x] = Chip->V[instruction.y];
@@ -122,24 +123,29 @@ static void op_8(Chip8* Chip, Instruction instruction){
       Chip->V[instruction.x] = Chip->V[instruction.x] ^ Chip->V[instruction.y];
       break;
     case 0x4: /* 8XY4 Add Vy to Vx, if carry => VF=01, else => VF=00 */
+      carry = (Chip->V[instruction.x] + Chip->V[instruction.y]) > 255 ? 0x01 : 0x00;
       Chip->V[instruction.x] += Chip->V[instruction.y];
-      Chip->V[0xF] = Chip->V[instruction.x] >> 8 ? 0x01 : 0x00;
+      Chip->V[0xF] = carry;
       break;
     case 0x5: /* 8XY5 Vx = Vy - Vx, if borrow then Vf=00, else Vf=01 */
-      Chip->V[0xF] = Chip->V[instruction.x] > Chip->V[instruction.y] ? 0x00 : 0x01;
+      carry = Chip->V[instruction.x] >= Chip->V[instruction.y] ? 0x01 : 0x00; 
       Chip->V[instruction.x] -= Chip->V[instruction.y];
+      Chip->V[0x0F] = carry;
       break;
     case 0x6: /* 8XY6 Vx = Vy shifted right one bit, VF = least significant bit prior to the shift  */
-      Chip->V[0xF] = Chip->V[instruction.y] & 0x01;
+      carry = Chip->V[instruction.y] & 0x01; 
       Chip->V[instruction.x] = Chip->V[instruction.y] >> 1;
+      Chip->V[0x0F] = carry;
       break;
     case 0x7: /* 8XY7 Vx = Vy - Vx, if borrow then Vf=00, else Vf=01 */
-      Chip->V[0xF] = Chip->V[instruction.y] < Chip->V[instruction.x] ? 0x00 : 0x01;
+      carry = Chip->V[instruction.y] < Chip->V[instruction.x] ? 0x00 : 0x01;
       Chip->V[instruction.x] = Chip->V[instruction.y] - Chip->V[instruction.x];
+      Chip->V[0x0F] = carry;
       break;
     case 0xE: /* 8XYE Vx = Vy shifted left one bit, VF = most significant bit prior to the shift */
-      Chip->V[0xF] = Chip->V[instruction.y] & 0x80;
+      carry = (Chip->V[instruction.y] & 0x80) > 0 ? 0x01 : 0x00 ;
       Chip->V[instruction.x] = Chip->V[instruction.y] << 1;
+      Chip->V[0x0F] = carry;
       break;
   }
 }

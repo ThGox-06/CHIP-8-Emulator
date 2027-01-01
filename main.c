@@ -209,6 +209,7 @@ int main(int argc, char* argv[]){
     if(Chip.key_pressed != 0xFF && !Chip.keys[Chip.key_pressed]){
       Chip.key_pressed = 0xFF;
     }
+    
     BeginDrawing();
     ClearBackground(BLACK);
     
