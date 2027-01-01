@@ -181,16 +181,26 @@ static void op_D(Chip8* Chip, Instruction instruction){
   uint8_t height = instruction.n;
   uint8_t width = 0x08;
   Chip->V[0xF] = 0;
+  DEBUG_PRINT("(before)VF=%X",Chip->V[0x0F]);
 
-  for (uint8_t y = Chip->V[instruction.y];y < Chip->V[instruction.y] + height ;y++)
+  Chip->V[instruction.y] = (Chip->V[instruction.y] & 31);
+  Chip->V[instruction.x] = (Chip->V[instruction.x] & 63);
+  
+  for (uint8_t y = Chip->V[instruction.y] ; y < (Chip->V[instruction.y] + height) ; y++)
   {
     guide = 7;
-    for (uint8_t x = Chip->V[instruction.x]; x < Chip->V[instruction.x] + width; x++)
+    for (uint8_t x = Chip->V[instruction.x]; x < (Chip->V[instruction.x] + width) ; x++)
     {
       if (((Chip->memory[Chip->I+index] >> guide) & 0x01))
       {
-        if(Chip->screen[Rango_32(y)][Rango_64(x)] > 0) { Chip->V[0xF] = 1;}
-        Chip->screen[Rango_32(y)][Rango_64(x)] ^= 1;
+        if(x < DISPLAY_WIDTH && y < DISPLAY_HEIGHT){
+          // if(Chip->screen[Rango_32(y)][Rango_64(x)] > 0) { Chip->V[0xF] = 1;}
+          // Chip->screen[Rango_32(y)][Rango_64(x)] ^= 1;
+
+          if(Chip->screen[y][x] > 0) { Chip->V[0xF] = 1;}
+          Chip->screen[y][x] ^= 1;
+        }
+           
       }
       guide--;
     }
@@ -210,6 +220,7 @@ static void op_D(Chip8* Chip, Instruction instruction){
     printf("%s\n", row);
   }
   #endif
+  DEBUG_PRINT("(after )VF=%X",Chip->V[0x0F]);
 }
 
 static void op_E(Chip8* Chip, Instruction instruction){
