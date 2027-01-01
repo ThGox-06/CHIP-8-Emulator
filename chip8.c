@@ -115,13 +115,16 @@ static void op_8(Chip8* Chip, Instruction instruction){
       break;
     case 0x1: /* 8XY1 Set VX to VX OR VY */
       Chip->V[instruction.x] = Chip->V[instruction.x] | Chip->V[instruction.y];
+      Chip->V[0xF] = 0;
       break;
     case 0x2: /* 8XY2 Set VX to VX AND VY */
       Chip->V[instruction.x] = Chip->V[instruction.x] & Chip->V[instruction.y];
+      Chip->V[0xF] = 0;
       break;
     case 0x3: /* 8XY3 Set VX to VX XOR VY */
       Chip->V[instruction.x] = Chip->V[instruction.x] ^ Chip->V[instruction.y];
-      break;
+      Chip->V[0xF] = 0;
+    break;
     case 0x4: /* 8XY4 Add Vy to Vx, if carry => VF=01, else => VF=00 */
       carry = (Chip->V[instruction.x] + Chip->V[instruction.y]) > 255 ? 0x01 : 0x00;
       Chip->V[instruction.x] += Chip->V[instruction.y];
